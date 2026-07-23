@@ -1,11 +1,25 @@
 /**
- * Submission endpoint — Phase 2 stub: validates only, logs nothing sensitive.
- * Phase 4 completes the pipeline: encrypt -> store -> PDF -> secure link -> email.
- * Phase 6 adds: Turnstile verify + rate limiting (honeypot check is live now).
+ * Submission endpoint — full pipeline:
+ *   honeypot -> schema load -> validate -> encrypt sensitive -> store ->
+ *   generate PDF -> upload (private bucket) -> secure token -> notify email
+ *
+ * DEV MODE: if Supabase env vars are absent (local demo before accounts are
+ * provisioned), validation still runs but storage/email are skipped.
+ * Phase 6 adds: Turnstile verification + rate limiting.
  */
 import { NextRequest, NextResponse } from "next/server";
-import { buildSubmissionValidator, normalizeAnswers } from "@/lib/schema";
+import { buildSubmissionValidator, normalizeAnswers, sensitiveFieldIds } from "@/lib/schema";
 import { loadFormSchema } from "@/lib/tenant";
+import { encryptSensitive } from "@/lib/crypto";
+import { generateSubmissionPdf } from "@/lib/pdf";
+import { sendSubmissionNotification } from "@/lib/email";
+import { createRawToken, hashToken, tokenExpiry, TOKEN_TTL_DAYS } from "@/lib/tokens";
+import { getClientBySlug, PDF_BUCKET, supabaseAdmin } from "@/lib/supabase";
+
+export const dynamic = "force-dynamic";
+
+const storageConfigured = () =>
+  !!process.env.NEXT_PUBLIC_SUPABASE_URL && !!process.env.SUPABASE_SERVICE_ROLE_KEY;
 
 export async function POST(req: NextRequest) {
   let body: {
@@ -31,6 +45,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Unknown form" }, { status: 404 });
   }
 
+  // ---- validate ----
   const raw = (body.answers ?? {}) as Record<string, unknown>;
   const validator = buildSubmissionValidator(schema, raw);
   const parsed = validator.safeParse(raw);
@@ -45,12 +60,88 @@ export async function POST(req: NextRequest) {
       { status: 422 },
     );
   }
-
   const answers = normalizeAnswers(schema, parsed.data as Record<string, unknown>);
 
-  // TODO Phase 4: encrypt sensitive fields, insert into Supabase, generate PDF,
-  // upload to private bucket, create hashed token, send notification email.
-  void answers;
+  if (!storageConfigured()) {
+    console.warn("[submit] DEV MODE — Supabase not configured; submission not stored");
+    return NextResponse.json({ ok: true, devNote: "not stored (no backend configured)" });
+  }
 
-  return NextResponse.json({ ok: true });
+  try {
+    const db = supabaseAdmin();
+    const client = await getClientBySlug(schema.clientSlug);
+    if (!client || !client.active) {
+      return NextResponse.json({ error: "This form is not currently accepting submissions." }, { status: 403 });
+    }
+
+    // Convenience denormalizations for dashboard lists (conventional field ids).
+    const submitterName = [answers.first_name, answers.last_name].filter(Boolean).join(" ") || null;
+    const submitterEmail = typeof answers.email === "string" ? answers.email : null;
+
+    // ---- store (sensitive fields encrypted) ----
+    const stored = encryptSensitive(answers, sensitiveFieldIds(schema));
+    const { data: sub, error: insErr } = await db
+      .from("submissions")
+      .insert({
+        client_id: client.id,
+        form_id: schema.formId,
+        answers: stored,
+        submitter_name: submitterName,
+        submitter_email: submitterEmail,
+      })
+      .select("id, created_at")
+      .single();
+    if (insErr) throw insErr;
+
+    // ---- PDF (from plaintext answers, pre-encryption) ----
+    const submittedAt = new Date(sub.created_at);
+    const pdfBytes = await generateSubmissionPdf(schema, answers, {
+      submittedAt,
+      submissionId: sub.id,
+    });
+    const pdfPath = `${client.slug}/${sub.id}.pdf`;
+    const { error: upErr } = await db.storage
+      .from(PDF_BUCKET)
+      .upload(pdfPath, Buffer.from(pdfBytes), { contentType: "application/pdf" });
+    if (upErr) throw upErr;
+    await db.from("submissions").update({ pdf_path: pdfPath }).eq("id", sub.id);
+
+    // ---- secure link token (hash stored, raw goes in the email only) ----
+    const rawToken = createRawToken();
+    await db.from("submission_tokens").insert({
+      submission_id: sub.id,
+      token_hash: hashToken(rawToken),
+      expires_at: tokenExpiry().toISOString(),
+    });
+
+    // ---- notify (metadata-only body; PDF attached per client setting) ----
+    if (client.notification_emails.length) {
+      const origin = req.nextUrl.origin;
+      try {
+        await sendSubmissionNotification({
+          to: client.notification_emails,
+          clientName: client.name,
+          formTitle: schema.title,
+          submitterFirstName: typeof answers.first_name === "string" ? answers.first_name : undefined,
+          submittedAt,
+          secureLink: `${origin}/s/${rawToken}`,
+          linkExpiryDays: TOKEN_TTL_DAYS,
+          pdf: client.attach_pdf
+            ? { filename: `${schema.formId}-${sub.id.slice(0, 8)}.pdf`, content: Buffer.from(pdfBytes) }
+            : undefined,
+        });
+      } catch (e) {
+        // Submission is safely stored — never fail the submitter over email delivery.
+        console.error("[submit] notification email failed:", e instanceof Error ? e.message : e);
+      }
+    }
+
+    return NextResponse.json({ ok: true });
+  } catch (e) {
+    console.error("[submit] pipeline error:", e instanceof Error ? e.message : e);
+    return NextResponse.json(
+      { error: "We couldn't process your submission. Please try again shortly." },
+      { status: 500 },
+    );
+  }
 }
