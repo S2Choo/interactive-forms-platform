@@ -128,7 +128,7 @@ const fieldZ = z
 export const formSchemaZ = z
   .object({
     formId: z.string().regex(/^[a-z0-9-]+$/),
-    clientSlug: z.string().regex(/^[a-z0-9-]+$/),
+    clientSlug: z.string().regex(/^[a-z0-9_-]+$/),
     title: z.string().min(1),
     description: z.string().optional(),
     branding: z.object({
