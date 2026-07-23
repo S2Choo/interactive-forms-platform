@@ -4,9 +4,12 @@
  * Generic, schema-driven form renderer. Mobile-first, no per-client code.
  * Branding arrives via CSS custom properties set by the page (server component).
  */
+import Script from "next/script";
 import { useMemo, useState } from "react";
 import type { FormField, FormSchema } from "@/lib/schema";
 import { isVisible } from "@/lib/schema";
+
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
 type Answers = Record<string, string | string[]>;
 
@@ -108,6 +111,14 @@ export default function FormRenderer({ schema }: { schema: FormSchema }) {
         <label htmlFor="company_website">Company website</label>
         <input id="company_website" name="company_website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
+
+      {/* Cloudflare Turnstile human check (rendered only when configured) */}
+      {TURNSTILE_SITE_KEY && (
+        <>
+          <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />
+          <div className="cf-turnstile" data-sitekey={TURNSTILE_SITE_KEY} data-theme="light" />
+        </>
+      )}
 
       {status === "error" && <p className="form-error" role="alert">{serverMsg}</p>}
 

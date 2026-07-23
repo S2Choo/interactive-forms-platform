@@ -3,11 +3,14 @@
  *   honeypot -> schema load -> validate -> encrypt sensitive -> store ->
  *   generate PDF -> upload (private bucket) -> secure token -> notify email
  *
+ * Abuse controls: honeypot (silent discard), IP rate limiting (Upstash),
+ * Turnstile verification — each degrades gracefully when unconfigured (dev).
+ *
  * DEV MODE: if Supabase env vars are absent (local demo before accounts are
  * provisioned), validation still runs but storage/email are skipped.
- * Phase 6 adds: Turnstile verification + rate limiting.
  */
 import { NextRequest, NextResponse } from "next/server";
+import { allowSubmission, verifyTurnstile } from "@/lib/ratelimit";
 import { buildSubmissionValidator, normalizeAnswers, sensitiveFieldIds } from "@/lib/schema";
 import { loadFormSchema } from "@/lib/tenant";
 import { encryptSensitive } from "@/lib/crypto";
@@ -38,6 +41,24 @@ export async function POST(req: NextRequest) {
   // Honeypot: bots fill it, humans can't see it. Pretend success, store nothing.
   if (body.company_website) {
     return NextResponse.json({ ok: true });
+  }
+
+  // ---- abuse controls ----
+  const ip =
+    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    req.headers.get("x-real-ip") ||
+    "unknown";
+  if (!(await allowSubmission(ip))) {
+    return NextResponse.json(
+      { error: "Too many submissions from this connection. Please try again later." },
+      { status: 429 },
+    );
+  }
+  if (!(await verifyTurnstile(body.turnstileToken ?? "", ip === "unknown" ? undefined : ip))) {
+    return NextResponse.json(
+      { error: "Human verification failed. Please refresh the page and try again." },
+      { status: 403 },
+    );
   }
 
   const schema = body.clientSlug ? loadFormSchema(body.clientSlug) : null;

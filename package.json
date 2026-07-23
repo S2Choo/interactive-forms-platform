@@ -13,6 +13,8 @@
   "dependencies": {
     "@supabase/ssr": "^0.12.3",
     "@supabase/supabase-js": "^2.110.8",
+    "@upstash/ratelimit": "^2.0.8",
+    "@upstash/redis": "^1.38.0",
     "next": "^15.4.5",
     "pdf-lib": "^1.17.1",
     "react": "^19.1.0",
