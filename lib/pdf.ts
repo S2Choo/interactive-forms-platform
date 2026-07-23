@@ -8,7 +8,6 @@
  * Long answers that don't fit acroform/overlay layouts go to a "Continued
  * responses" appendix page rendered regenerate-style.
  */
-import "server-only";
 import fs from "fs";
 import path from "path";
 import { PDFDocument, PDFFont, PDFPage, StandardFonts, rgb } from "pdf-lib";

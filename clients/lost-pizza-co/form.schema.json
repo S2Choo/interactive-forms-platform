@@ -1,0 +1,238 @@
+{
+  "formId": "franchise-prequal",
+  "clientSlug": "lost-pizza-co",
+  "title": "Franchise Prequalification Questionnaire",
+  "description": "This is a prequalification questionnaire only and is in no way binding upon either Lost Pizza Franchising Co. or the applicant. All information is strictly confidential and is used by Lost Pizza Franchising Co. solely to determine preliminary qualifications for a Lost Pizza Co. franchise.",
+  "branding": {
+    "primaryColor": "#c8102e",
+    "accentColor": "#2d2a26",
+    "companyName": "Lost Pizza Co."
+  },
+  "pdfMode": "regenerate",
+  "sections": [
+    {
+      "title": "Personal Information",
+      "fields": [
+        { "id": "applicant_name", "label": "Applicant name", "type": "text", "required": true },
+        { "id": "home_phone", "label": "Home phone", "type": "phone" },
+        { "id": "business_phone", "label": "Business phone", "type": "phone" },
+        { "id": "cell_phone", "label": "Cell phone", "type": "phone", "required": true },
+        { "id": "email", "label": "Email", "type": "email", "required": true },
+        { "id": "home_address", "label": "Home address", "type": "text", "required": true },
+        { "id": "city", "label": "City", "type": "text", "required": true },
+        { "id": "state", "label": "State", "type": "text", "required": true, "validation": { "maxLength": 2, "pattern": "^[A-Za-z]{2}$", "patternMessage": "Two-letter state code" } },
+        { "id": "zip", "label": "ZIP", "type": "text", "required": true, "validation": { "pattern": "^\\d{5}(-\\d{4})?$", "patternMessage": "Enter a valid ZIP code" } },
+        { "id": "own_or_rent", "label": "Do you own or rent?", "type": "radio", "required": true, "options": ["Own", "Rent"] },
+        { "id": "time_at_address", "label": "How long at this address?", "type": "text" },
+        { "id": "ssn", "label": "Social Security #", "type": "text", "required": true, "sensitive": true, "help": "Encrypted at rest and visible only to Lost Pizza Co.", "validation": { "pattern": "^\\d{3}-?\\d{2}-?\\d{4}$", "patternMessage": "Format: 123-45-6789" } },
+        { "id": "num_dependents", "label": "# of dependents", "type": "number", "validation": { "min": 0, "max": 20 } },
+        { "id": "dependent_ages", "label": "Ages of dependents", "type": "text" },
+        { "id": "spouse_name", "label": "Spouse's name", "type": "text" },
+        { "id": "spouse_ssn", "label": "Spouse's Social Security #", "type": "text", "sensitive": true, "validation": { "pattern": "^\\d{3}-?\\d{2}-?\\d{4}$", "patternMessage": "Format: 123-45-6789" } }
+      ]
+    },
+    {
+      "title": "Personal Reference 1",
+      "fields": [
+        { "id": "pref1_name", "label": "Name", "type": "text", "required": true },
+        { "id": "pref1_relationship", "label": "Relationship", "type": "text" },
+        { "id": "pref1_address", "label": "Address", "type": "text" },
+        { "id": "pref1_city", "label": "City", "type": "text" },
+        { "id": "pref1_state", "label": "State", "type": "text", "validation": { "maxLength": 2 } },
+        { "id": "pref1_phone", "label": "Phone", "type": "phone" },
+        { "id": "pref1_email", "label": "Email", "type": "email" },
+        { "id": "pref1_years_known", "label": "Years known", "type": "text" }
+      ]
+    },
+    {
+      "title": "Personal Reference 2",
+      "fields": [
+        { "id": "pref2_name", "label": "Name", "type": "text" },
+        { "id": "pref2_relationship", "label": "Relationship", "type": "text" },
+        { "id": "pref2_address", "label": "Address", "type": "text" },
+        { "id": "pref2_city", "label": "City", "type": "text" },
+        { "id": "pref2_state", "label": "State", "type": "text", "validation": { "maxLength": 2 } },
+        { "id": "pref2_phone", "label": "Phone", "type": "phone" },
+        { "id": "pref2_email", "label": "Email", "type": "email" },
+        { "id": "pref2_years_known", "label": "Years known", "type": "text" }
+      ]
+    },
+    {
+      "title": "Business Reference 1",
+      "fields": [
+        { "id": "bref1_name", "label": "Name", "type": "text" },
+        { "id": "bref1_relationship", "label": "Relationship", "type": "text" },
+        { "id": "bref1_address", "label": "Address", "type": "text" },
+        { "id": "bref1_city", "label": "City", "type": "text" },
+        { "id": "bref1_state", "label": "State", "type": "text", "validation": { "maxLength": 2 } },
+        { "id": "bref1_phone", "label": "Phone", "type": "phone" },
+        { "id": "bref1_email", "label": "Email", "type": "email" },
+        { "id": "bref1_years_known", "label": "Years known", "type": "text" }
+      ]
+    },
+    {
+      "title": "Business Reference 2",
+      "fields": [
+        { "id": "bref2_name", "label": "Name", "type": "text" },
+        { "id": "bref2_relationship", "label": "Relationship", "type": "text" },
+        { "id": "bref2_address", "label": "Address", "type": "text" },
+        { "id": "bref2_city", "label": "City", "type": "text" },
+        { "id": "bref2_state", "label": "State", "type": "text", "validation": { "maxLength": 2 } },
+        { "id": "bref2_phone", "label": "Phone", "type": "phone" },
+        { "id": "bref2_email", "label": "Email", "type": "email" },
+        { "id": "bref2_years_known", "label": "Years known", "type": "text" }
+      ]
+    },
+    {
+      "title": "Business Experience — Employer 1",
+      "fields": [
+        { "id": "emp1_employer", "label": "Employer", "type": "text" },
+        { "id": "emp1_from", "label": "From", "type": "text", "placeholder": "MM/YYYY" },
+        { "id": "emp1_to", "label": "To", "type": "text", "placeholder": "MM/YYYY or Present" },
+        { "id": "emp1_city", "label": "City", "type": "text" },
+        { "id": "emp1_state", "label": "State", "type": "text", "validation": { "maxLength": 2 } },
+        { "id": "emp1_phone", "label": "Phone", "type": "phone" },
+        { "id": "emp1_position", "label": "Position", "type": "text" },
+        { "id": "emp1_salary", "label": "Salary", "type": "currency", "sensitive": true },
+        { "id": "emp1_responsibilities", "label": "Responsibilities", "type": "textarea" }
+      ]
+    },
+    {
+      "title": "Business Experience — Employer 2",
+      "description": "If you have other business experience that you believe might be relevant, include it in the final comments section.",
+      "fields": [
+        { "id": "emp2_employer", "label": "Employer", "type": "text" },
+        { "id": "emp2_from", "label": "From", "type": "text", "placeholder": "MM/YYYY" },
+        { "id": "emp2_to", "label": "To", "type": "text", "placeholder": "MM/YYYY or Present" },
+        { "id": "emp2_city", "label": "City", "type": "text" },
+        { "id": "emp2_state", "label": "State", "type": "text", "validation": { "maxLength": 2 } },
+        { "id": "emp2_phone", "label": "Phone", "type": "phone" },
+        { "id": "emp2_position", "label": "Position", "type": "text" },
+        { "id": "emp2_salary", "label": "Salary", "type": "currency", "sensitive": true },
+        { "id": "emp2_responsibilities", "label": "Responsibilities", "type": "textarea" }
+      ]
+    },
+    {
+      "title": "Education",
+      "fields": [
+        { "id": "college_years", "label": "College — years completed", "type": "select", "options": ["None", "1", "2", "3", "4"] },
+        { "id": "grad_years", "label": "Grad school — years completed", "type": "select", "options": ["None", "1", "2", "3", "4"] },
+        { "id": "school1", "label": "School/University attended", "type": "text" },
+        { "id": "degree1", "label": "Degree", "type": "text" },
+        { "id": "school2", "label": "School/University attended (2nd)", "type": "text" },
+        { "id": "degree2", "label": "Degree (2nd)", "type": "text" },
+        { "id": "other_education", "label": "Other education/training", "type": "textarea" },
+        { "id": "military", "label": "Were you in the military?", "type": "yesno" },
+        { "id": "military_branch", "label": "Branch of service", "type": "text", "showIf": { "fieldId": "military", "equals": true } },
+        { "id": "military_from", "label": "From", "type": "text", "placeholder": "MM/YYYY", "showIf": { "fieldId": "military", "equals": true } },
+        { "id": "military_to", "label": "To", "type": "text", "placeholder": "MM/YYYY", "showIf": { "fieldId": "military", "equals": true } }
+      ]
+    },
+    {
+      "title": "General Info",
+      "fields": [
+        { "id": "how_heard", "label": "How did you hear about Lost Pizza Co?", "type": "textarea", "required": true },
+        { "id": "family_affiliated", "label": "Have you or any member of your family been affiliated with or employed by a Lost Pizza Co. franchise?", "type": "yesno", "required": true },
+        { "id": "family_affiliated_detail", "label": "Please elaborate", "type": "textarea", "required": true, "showIf": { "fieldId": "family_affiliated", "equals": true } },
+        { "id": "owned_franchise", "label": "Do you own or have you ever owned a franchise?", "type": "yesno", "required": true },
+        { "id": "owned_pizza_business", "label": "Have you ever owned a pizza business?", "type": "yesno", "required": true },
+        { "id": "owned_pizza_detail", "label": "Please elaborate", "type": "textarea", "required": true, "showIf": { "fieldId": "owned_pizza_business", "equals": true } },
+        { "id": "restaurant_ops", "label": "Have you ever been involved in the day-to-day operation of a restaurant?", "type": "yesno", "required": true },
+        { "id": "restaurant_ops_detail", "label": "Please elaborate", "type": "textarea", "required": true, "showIf": { "fieldId": "restaurant_ops", "equals": true } },
+        { "id": "owner_or_operator", "label": "Do you see yourself primarily as an owner or as an operator of your Lost Pizza Co. franchise?", "type": "radio", "required": true, "options": ["Owner", "Operator", "Both"] },
+        { "id": "partners", "label": "Will you have any partners in this business?", "type": "yesno", "required": true, "help": "Any participant contributing more than $10,000 in the start-up costs must be identified and fill out a separate Franchise Application." },
+        { "id": "startup_pct", "label": "What percentage of the overall start-up costs do you anticipate putting in?", "type": "text", "required": true, "placeholder": "e.g. 100%" },
+        { "id": "purchase_real_estate", "label": "Do you plan on purchasing the real estate?", "type": "yesno" },
+        { "id": "on_staff", "label": "Are you going to be on staff at your Lost Pizza Co.?", "type": "yesno", "required": true },
+        { "id": "hours_per_week", "label": "How many hours a week?", "type": "number", "showIf": { "fieldId": "on_staff", "equals": true }, "validation": { "min": 0, "max": 100 } },
+        { "id": "timeline", "label": "How long before you're ready to get started?", "type": "text", "required": true },
+        { "id": "location1", "label": "Preferred store location #1", "type": "text", "required": true, "help": "Be as specific as possible." },
+        { "id": "location2", "label": "Preferred store location #2", "type": "text" },
+        { "id": "location3", "label": "Preferred store location #3", "type": "text" },
+        { "id": "location4", "label": "Preferred store location #4", "type": "text" },
+        { "id": "stores_5yr", "label": "How many Lost Pizza Co. restaurants do you want to open in the next 5 years?", "type": "number", "validation": { "min": 1, "max": 100 } },
+        { "id": "desired_income", "label": "What is your first-year desired income?", "type": "currency", "sensitive": true },
+        { "id": "physical_ability", "label": "Do you have the physical ability to perform job duties? Please explain.", "type": "textarea", "required": true, "help": "Some job functions require lifting 50 lbs or more, standing for 8+ hours per day, etc." },
+        { "id": "anything_else", "label": "Anything else you think we should know about you that might help us understand you better?", "type": "textarea" }
+      ]
+    },
+    {
+      "title": "Financial Information — Assets",
+      "description": "Enter approximate values. All amounts are encrypted at rest.",
+      "fields": [
+        { "id": "asset_cash", "label": "Cash", "type": "currency", "sensitive": true },
+        { "id": "asset_accounts_receivable", "label": "Accounts receivable", "type": "currency", "sensitive": true },
+        { "id": "asset_life_insurance", "label": "Life insurance value", "type": "currency", "sensitive": true },
+        { "id": "asset_stocks_bonds", "label": "Stocks & bonds", "type": "currency", "sensitive": true },
+        { "id": "asset_retirement", "label": "401K / pension", "type": "currency", "sensitive": true },
+        { "id": "asset_home_equity", "label": "Home equity", "type": "currency", "sensitive": true },
+        { "id": "asset_real_estate_1", "label": "Other real estate", "type": "currency", "sensitive": true },
+        { "id": "asset_real_estate_2", "label": "Other real estate (2nd)", "type": "currency", "sensitive": true },
+        { "id": "asset_vehicle_1", "label": "Vehicle", "type": "currency", "sensitive": true },
+        { "id": "asset_vehicle_2", "label": "Vehicle (2nd)", "type": "currency", "sensitive": true },
+        { "id": "asset_vehicle_3", "label": "Vehicle (3rd)", "type": "currency", "sensitive": true },
+        { "id": "asset_other", "label": "Other assets", "type": "currency", "sensitive": true },
+        { "id": "asset_total", "label": "TOTAL assets", "type": "currency", "sensitive": true, "required": true }
+      ]
+    },
+    {
+      "title": "Financial Information — Liabilities",
+      "fields": [
+        { "id": "liab_notes_banks", "label": "Notes payable to banks", "type": "currency", "sensitive": true },
+        { "id": "liab_notes_others", "label": "Notes payable to others", "type": "currency", "sensitive": true },
+        { "id": "liab_loans_insurance", "label": "Loans against insurance", "type": "currency", "sensitive": true },
+        { "id": "liab_accounts_payable", "label": "Accounts payable", "type": "currency", "sensitive": true },
+        { "id": "liab_interest_payable", "label": "Interest payable", "type": "currency", "sensitive": true },
+        { "id": "liab_home_mortgage", "label": "Home mortgage", "type": "currency", "sensitive": true },
+        { "id": "liab_other_mortgage_1", "label": "Other mortgage", "type": "currency", "sensitive": true },
+        { "id": "liab_other_mortgage_2", "label": "Other mortgage (2nd)", "type": "currency", "sensitive": true },
+        { "id": "liab_vehicle_loan_1", "label": "Vehicle loan", "type": "currency", "sensitive": true },
+        { "id": "liab_vehicle_loan_2", "label": "Vehicle loan (2nd)", "type": "currency", "sensitive": true },
+        { "id": "liab_vehicle_loan_3", "label": "Vehicle loan (3rd)", "type": "currency", "sensitive": true },
+        { "id": "liab_other", "label": "Other liabilities", "type": "currency", "sensitive": true },
+        { "id": "liab_total", "label": "TOTAL liabilities", "type": "currency", "sensitive": true, "required": true }
+      ]
+    },
+    {
+      "title": "Net Worth & Investment",
+      "fields": [
+        { "id": "net_worth", "label": "NET WORTH (total assets minus total liabilities)", "type": "currency", "sensitive": true, "required": true },
+        { "id": "liquid_investment", "label": "What amount of liquid assets do you intend to invest?", "type": "currency", "sensitive": true, "required": true }
+      ]
+    },
+    {
+      "title": "Financial References",
+      "fields": [
+        { "id": "bank1_name", "label": "Bank", "type": "text" },
+        { "id": "bank1_contact", "label": "Contact", "type": "text" },
+        { "id": "bank1_phone", "label": "Phone", "type": "phone" },
+        { "id": "bank1_account", "label": "Account #", "type": "text", "sensitive": true },
+        { "id": "bank1_account_type", "label": "Account type", "type": "checkbox", "options": ["Checking", "Savings"] },
+        { "id": "bank1_other_account", "label": "Other account #", "type": "text", "sensitive": true },
+        { "id": "bank2_name", "label": "Bank (2nd)", "type": "text" },
+        { "id": "bank2_contact", "label": "Contact", "type": "text" },
+        { "id": "bank2_phone", "label": "Phone", "type": "phone" },
+        { "id": "bank2_account", "label": "Account #", "type": "text", "sensitive": true },
+        { "id": "bank2_account_type", "label": "Account type", "type": "checkbox", "options": ["Checking", "Savings"] },
+        { "id": "bank2_other_account", "label": "Other account #", "type": "text", "sensitive": true },
+        { "id": "creditor1_name", "label": "Major creditor", "type": "text" },
+        { "id": "creditor1_contact", "label": "Contact", "type": "text" },
+        { "id": "creditor1_phone", "label": "Phone", "type": "phone" },
+        { "id": "creditor1_account", "label": "Account #", "type": "text", "sensitive": true },
+        { "id": "creditor2_name", "label": "Major creditor (2nd)", "type": "text" },
+        { "id": "creditor2_contact", "label": "Contact", "type": "text" },
+        { "id": "creditor2_phone", "label": "Phone", "type": "phone" },
+        { "id": "creditor2_account", "label": "Account #", "type": "text", "sensitive": true }
+      ]
+    },
+    {
+      "title": "Consent & Release",
+      "description": "I authorize Lost Pizza Franchising Co. to access my personal information and/or make inquiries as necessary to determine my viability as a potential Lost Pizza Co. Franchisee. This document is for general information purposes only and is in no way binding upon me or The Lost Pizza Co. Except as disclosed on this form, I am not an owner, officer, director, employee or lender of any business engaged in the sale of pizza. I am not subject to any agreement which would prohibit me from becoming a Lost Pizza Co, Inc. franchisee. Upon the signing of this document, I hereby certify that all information supplied to The Lost Pizza Co. is true and correct, and hereby acknowledge that The Lost Pizza Co, Inc. can rely on this information to assess my qualifications for The Lost Pizza Company Franchise.",
+      "fields": [
+        { "id": "consent_name", "label": "Name", "type": "text", "required": true },
+        { "id": "signature", "label": "Signature (type your full legal name)", "type": "signature", "required": true },
+        { "id": "signature_date", "label": "Date", "type": "date", "required": true }
+      ]
+    }
+  ]
+}
