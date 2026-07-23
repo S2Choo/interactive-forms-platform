@@ -1,0 +1,127 @@
+/* Mobile-first, brand-themed via CSS custom properties set per tenant:
+   --brand   (primary color)
+   --accent  (accent color) */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --brand: #b91c1c;
+  --accent: #1f2937;
+  --bg: #f6f6f4;
+  --card: #ffffff;
+  --text: #1c1c1c;
+  --muted: #6b7280;
+  --border: #d8d8d4;
+  --error: #b91c1c;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.form-page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.form-header {
+  text-align: center;
+  padding: 24px 8px 8px;
+}
+.form-header img.logo { max-height: 72px; max-width: 240px; object-fit: contain; }
+.form-header h1 { margin: 12px 0 4px; font-size: 1.5rem; color: var(--accent); }
+.form-header .form-desc { color: var(--muted); margin: 0 0 8px; font-size: 0.95rem; }
+.form-header .brand-bar { height: 4px; width: 64px; background: var(--brand); margin: 12px auto 0; border-radius: 2px; }
+
+.form-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 16px;
+  margin: 16px 0 48px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.06);
+}
+
+fieldset { border: 0; margin: 0 0 8px; padding: 0; }
+legend {
+  font-size: 1.05rem; font-weight: 700; color: var(--accent);
+  padding: 16px 0 4px; border-bottom: 2px solid var(--brand);
+  width: 100%; margin-bottom: 12px;
+}
+.section-desc { color: var(--muted); font-size: 0.9rem; margin: 0 0 12px; }
+
+.field { margin-bottom: 18px; }
+.field label { display: block; font-weight: 600; font-size: 0.95rem; margin-bottom: 6px; }
+.req { color: var(--error); }
+.lock { font-size: 0.8em; }
+.help { margin: -2px 0 6px; font-size: 0.85rem; color: var(--muted); }
+
+input[type="text"], input[type="email"], input[type="tel"], input[type="date"],
+input[type="number"], select, textarea {
+  width: 100%;
+  font: inherit;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  min-height: 48px; /* comfortable tap target */
+}
+textarea { min-height: 96px; resize: vertical; }
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--brand);
+  outline-offset: 1px;
+  border-color: var(--brand);
+}
+
+.choice-group { display: flex; flex-wrap: wrap; gap: 8px; }
+.choice {
+  display: flex; align-items: center; gap: 8px;
+  border: 1px solid var(--border); border-radius: 8px;
+  padding: 10px 14px; cursor: pointer; min-height: 44px;
+  font-weight: 400 !important;
+}
+.choice.checked { border-color: var(--brand); background: color-mix(in srgb, var(--brand) 8%, white); }
+.choice input { accent-color: var(--brand); width: 18px; height: 18px; }
+
+.field-error { color: var(--error); font-size: 0.85rem; margin: 6px 0 0; }
+.form-error {
+  color: var(--error); background: color-mix(in srgb, var(--error) 8%, white);
+  border: 1px solid var(--error); border-radius: 8px; padding: 10px 12px;
+}
+
+.submit-btn {
+  width: 100%;
+  background: var(--brand);
+  color: #fff;
+  font: inherit; font-weight: 700; font-size: 1.05rem;
+  border: 0; border-radius: 10px;
+  padding: 14px; min-height: 52px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+.submit-btn:hover { filter: brightness(0.92); }
+.submit-btn:disabled { opacity: 0.6; cursor: default; }
+
+.privacy-note { font-size: 0.8rem; color: var(--muted); text-align: center; margin: 12px 0 0; }
+
+.success { text-align: center; padding: 48px 24px; }
+.success h2 { color: var(--brand); }
+
+/* Honeypot: visually removed, still in the DOM for bots */
+.hp-wrap {
+  position: absolute; left: -9999px; top: -9999px;
+  height: 1px; width: 1px; overflow: hidden;
+}
+
+/* Desktop */
+@media (min-width: 768px) {
+  .form-page { padding: 32px 24px; }
+  .form-card { padding: 32px 40px; }
+  .form-header h1 { font-size: 1.9rem; }
+}

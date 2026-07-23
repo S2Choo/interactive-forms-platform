@@ -1,0 +1,65 @@
+{
+  "formId": "example-intake",
+  "clientSlug": "_example",
+  "title": "Example Intake Form",
+  "description": "Demo form for local development — exercises every field type.",
+  "branding": {
+    "primaryColor": "#2563eb",
+    "accentColor": "#1e293b",
+    "companyName": "Example Co."
+  },
+  "pdfMode": "regenerate",
+  "sections": [
+    {
+      "title": "Contact Information",
+      "fields": [
+        { "id": "first_name", "label": "First name", "type": "text", "required": true },
+        { "id": "last_name", "label": "Last name", "type": "text", "required": true },
+        { "id": "email", "label": "Email address", "type": "email", "required": true },
+        { "id": "phone", "label": "Phone number", "type": "phone", "required": true },
+        { "id": "dob", "label": "Date of birth", "type": "date", "sensitive": true }
+      ]
+    },
+    {
+      "title": "Details",
+      "description": "Tell us a bit more.",
+      "fields": [
+        {
+          "id": "interest",
+          "label": "What are you interested in?",
+          "type": "select",
+          "required": true,
+          "options": ["Franchising", "Catering", "Events", "Other"]
+        },
+        {
+          "id": "interest_other",
+          "label": "Please describe",
+          "type": "text",
+          "required": true,
+          "showIf": { "fieldId": "interest", "equals": "Other" }
+        },
+        {
+          "id": "budget",
+          "label": "Approximate budget",
+          "type": "currency",
+          "sensitive": true,
+          "help": "A rough estimate is fine."
+        },
+        {
+          "id": "locations",
+          "label": "Preferred locations",
+          "type": "checkbox",
+          "options": ["North", "South", "East", "West"]
+        },
+        { "id": "has_experience", "label": "Do you have prior business experience?", "type": "yesno", "required": true },
+        {
+          "id": "experience_detail",
+          "label": "Describe your experience",
+          "type": "textarea",
+          "showIf": { "fieldId": "has_experience", "equals": true }
+        },
+        { "id": "signature", "label": "Signature (type your full legal name)", "type": "signature", "required": true }
+      ]
+    }
+  ]
+}
